@@ -1,0 +1,17 @@
+# Windows
+Thumbs.db
+Desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+
+# Browser/Cache
+.gemini/
+.system_generated/
+*.webp
+*.png
+
+# Node (in case you use it later)
+node_modules/
+npm-debug.log

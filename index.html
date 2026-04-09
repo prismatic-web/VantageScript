@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VantageScript — AI-Powered Script Generator</title>
+    <meta name="description" content="Transform your ideas into polished, structured scripts instantly. VantageScript uses AI to craft TikTok hooks, YouTube intros, keynote speeches, academic essays, and more.">
+    <meta name="keywords" content="script generator, AI writing, content creation, speech writer, TikTok script, YouTube script">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7206950229249249"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Header / Nav -->
+    <header id="main-header">
+        <div class="header-inner">
+            <a href="#" class="logo" id="logo-link">
+                <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 2L28 28H4L16 2Z" fill="url(#logo-grad)" />
+                    <defs><linearGradient id="logo-grad" x1="16" y1="2" x2="16" y2="28"><stop stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient></defs>
+                </svg>
+                <span class="logo-text">Vantage<span class="logo-highlight">Script</span></span>
+            </a>
+            <nav class="header-nav" style="display: flex; gap: 8px;">
+                <button id="theme-toggle" class="icon-btn" title="Toggle theme" aria-label="Toggle dark/light theme">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                </button>
+                <button id="settings-toggle" class="icon-btn" title="API Settings" aria-label="Settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">✦ AI-Powered Script Engine</div>
+            <h1 class="hero-title">Craft <span class="gradient-text">Perfect Scripts</span><br>In Seconds</h1>
+            <p class="hero-subtitle">Transform raw ideas into polished, structured scripts for social media, academia, and professional presentations — powered by intelligent prompting. <strong>Requires a Google Gemini API key.</strong></p>
+            <a href="#workspace" class="hero-cta" id="get-started-btn">
+                <span>Start Creating</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+        <div class="hero-glow"></div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main id="workspace">
+        <div class="workspace-grid">
+            <!-- ═══════════ INPUT PANEL ═══════════ -->
+            <section class="panel panel-input" id="input-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        Craft Your Script
+                    </h2>
+                    <span class="panel-badge">INPUT</span>
+                </div>
+
+                <!-- Topic / Raw Notes -->
+                <div class="input-group">
+                    <label class="input-label" for="topic-input">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        TOPIC / RAW NOTES
+                    </label>
+                    <textarea id="topic-input" class="topic-textarea" placeholder="Paste your raw notes, outline, or simply describe what the script should be about..." rows="6"></textarea>
+                    <div class="char-count"><span id="char-count">0</span> characters</div>
+                </div>
+
+                <!-- Script Format -->
+                <div class="input-group">
+                    <label class="input-label" for="format-select">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                        SCRIPT FORMAT
+                    </label>
+                    <div class="select-wrapper">
+                        <select id="format-select">
+                            <optgroup label="📱 Social Media">
+                                <option value="tiktok" selected>TikTok / Reels — Hook → Body → CTA</option>
+                                <option value="youtube">YouTube — Intro → Content → Outro</option>
+                            </optgroup>
+                            <optgroup label="🎓 Academic">
+                                <option value="essay">Schoolwork — Essay Structure</option>
+                                <option value="thesis">Thesis — Formal Outline</option>
+                            </optgroup>
+                            <optgroup label="💼 Professional">
+                                <option value="keynote">Keynote Speech</option>
+                                <option value="pitch">Business Pitch</option>
+                                <option value="meeting">Meeting Script</option>
+                            </optgroup>
+                        </select>
+                        <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+
+                <!-- Mood & Tone -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                        MOOD & TONE
+                    </label>
+                    <div class="tone-buttons" id="tone-buttons">
+                        <button class="tone-btn" data-tone="funny"><span class="tone-emoji">😄</span> Funny</button>
+                        <button class="tone-btn active" data-tone="serious"><span class="tone-emoji">🎯</span> Serious</button>
+                        <button class="tone-btn" data-tone="inspirational"><span class="tone-emoji">✨</span> Inspirational</button>
+                        <button class="tone-btn" data-tone="sarcastic"><span class="tone-emoji">😏</span> Sarcastic</button>
+                    </div>
+                </div>
+
+                <!-- Formality Slider -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+                        FORMALITY LEVEL
+                        <span class="formality-value" id="formality-value">5</span>
+                    </label>
+                    <div class="slider-container">
+                        <span class="slider-label-left">Street Slang</span>
+                        <input type="range" id="formality-slider" min="1" max="10" value="5" class="formality-range">
+                        <span class="slider-label-right">Academic</span>
+                    </div>
+                </div>
+
+                <!-- Target Length -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        TARGET LENGTH
+                    </label>
+                    <div class="length-buttons" id="length-buttons">
+                        <button class="length-btn active" data-length="short">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            Under 60s
+                        </button>
+                        <button class="length-btn" data-length="medium">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            3-5 Minutes
+                        </button>
+                        <button class="length-btn" data-length="wordcount">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+                            Word Count
+                        </button>
+                    </div>
+                    <div class="wordcount-input-wrapper" id="wordcount-wrapper" style="display:none;">
+                        <input type="number" id="wordcount-input" class="wordcount-input" placeholder="Enter target word count…" min="50" max="10000" value="500">
+                        <span class="wordcount-unit">words</span>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button id="generate-btn" class="generate-btn">
+                    <svg class="generate-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    <span class="generate-text">Generate Script</span>
+                    <div class="generate-loader" id="generate-loader"></div>
+                </button>
+            </section>
+
+            <!-- ═══════════ OUTPUT PANEL ═══════════ -->
+            <section class="panel panel-output" id="output-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        Live Script Editor
+                    </h2>
+                    <span class="panel-badge output-badge">OUTPUT</span>
+                </div>
+
+                <!-- Editor Toolbar -->
+                <div class="editor-toolbar" id="editor-toolbar">
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+                        <button class="toolbar-btn" data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+                        <button class="toolbar-btn" data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+                    </div>
+                    <div class="toolbar-divider"></div>
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" data-cmd="insertUnorderedList" title="Bullet List">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="1" fill="currentColor"/><circle cx="3" cy="12" r="1" fill="currentColor"/><circle cx="3" cy="18" r="1" fill="currentColor"/></svg>
+                        </button>
+                        <button class="toolbar-btn" data-cmd="insertOrderedList" title="Numbered List">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><text x="2" y="8" font-size="8" fill="currentColor" stroke="none">1</text><text x="2" y="14" font-size="8" fill="currentColor" stroke="none">2</text><text x="2" y="20" font-size="8" fill="currentColor" stroke="none">3</text></svg>
+                        </button>
+                    </div>
+                    <div class="toolbar-divider"></div>
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" data-cmd="formatBlock" data-value="h2" title="Heading">
+                            <span style="font-weight:800;font-size:14px;">H</span>
+                        </button>
+                        <button class="toolbar-btn" data-cmd="formatBlock" data-value="blockquote" title="Quote">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3z"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Editor Content -->
+                <div id="script-editor" class="script-editor" contenteditable="true" data-placeholder="Your generated script will appear here. You can also type directly...">
+                </div>
+
+                <!-- Empty State -->
+                <div id="editor-empty-state" class="editor-empty-state">
+                    <div class="empty-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <p class="empty-title">No Script Generated Yet</p>
+                    <p class="empty-subtitle">Fill in the parameters on the left and click <strong>Generate Script</strong> to get started.</p>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="action-bar" id="action-bar">
+                    <button id="copy-btn" class="action-btn" title="Copy to Clipboard">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                        <span>Copy</span>
+                    </button>
+                    <button id="export-pdf-btn" class="action-btn" title="Export as PDF">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <span>PDF</span>
+                    </button>
+                    <button id="export-docx-btn" class="action-btn" title="Export as DOCX">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><text x="8" y="18" font-size="7" fill="currentColor" stroke="none" font-weight="bold">W</text></svg>
+                        <span>DOCX</span>
+                    </button>
+                    <button id="punchier-btn" class="action-btn action-btn-accent" title="Make it punchier">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <span>Make it Punchier</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ═══════════ METADATA SIDEBAR ═══════════ -->
+            <aside class="panel panel-meta" id="meta-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                        Metadata
+                    </h2>
+                </div>
+
+                <div class="meta-cards">
+                    <!-- Reading Time -->
+                    <div class="meta-card">
+                        <div class="meta-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div class="meta-card-content">
+                            <span class="meta-card-label">Estimated Reading Time</span>
+                            <span class="meta-card-value" id="reading-time">—</span>
+                        </div>
+                    </div>
+
+                    <!-- Word Count -->
+                    <div class="meta-card">
+                        <div class="meta-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+                        </div>
+                        <div class="meta-card-content">
+                            <span class="meta-card-label">Word Count</span>
+                            <span class="meta-card-value" id="word-count">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Tone Analysis -->
+                    <div class="meta-card meta-card-wide">
+                        <div class="meta-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </div>
+                        <div class="meta-card-content">
+                            <span class="meta-card-label">Tone Analysis</span>
+                            <div class="tone-analysis" id="tone-analysis">
+                                <div class="tone-bar-group">
+                                    <span class="tone-bar-label">Engagement</span>
+                                    <div class="tone-bar"><div class="tone-bar-fill" id="engagement-bar" style="width:0%"></div></div>
+                                    <span class="tone-bar-pct" id="engagement-pct">—</span>
+                                </div>
+                                <div class="tone-bar-group">
+                                    <span class="tone-bar-label">Clarity</span>
+                                    <div class="tone-bar"><div class="tone-bar-fill" id="clarity-bar" style="width:0%"></div></div>
+                                    <span class="tone-bar-pct" id="clarity-pct">—</span>
+                                </div>
+                                <div class="tone-bar-group">
+                                    <span class="tone-bar-label">Persuasion</span>
+                                    <div class="tone-bar"><div class="tone-bar-fill" id="persuasion-bar" style="width:0%"></div></div>
+                                    <span class="tone-bar-pct" id="persuasion-pct">—</span>
+                                </div>
+                                <div class="tone-bar-group">
+                                    <span class="tone-bar-label">Emotion</span>
+                                    <div class="tone-bar"><div class="tone-bar-fill" id="emotion-bar" style="width:0%"></div></div>
+                                    <span class="tone-bar-pct" id="emotion-pct">—</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Format Info -->
+                    <div class="meta-card">
+                        <div class="meta-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                        </div>
+                        <div class="meta-card-content">
+                            <span class="meta-card-label">Script Format</span>
+                            <span class="meta-card-value" id="meta-format">TikTok / Reels</span>
+                        </div>
+                    </div>
+
+                    <!-- Formality Level -->
+                    <div class="meta-card">
+                        <div class="meta-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                        </div>
+                        <div class="meta-card-content">
+                            <span class="meta-card-label">Formality</span>
+                            <span class="meta-card-value" id="meta-formality">5 / 10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script Tips -->
+                <div class="tips-section" id="tips-section">
+                    <h3 class="tips-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        Script Tips
+                    </h3>
+                    <ul class="tips-list" id="tips-list">
+                        <li>Start with a strong hook to capture attention</li>
+                        <li>Keep your CTA clear and direct</li>
+                        <li>Match your tone to your audience</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span id="toast-text">Copied to clipboard!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer id="main-footer">
+        <div class="footer-inner">
+            <span>© 2026 VantageScript. Built with ✦</span>
+            <span class="footer-divider">·</span>
+            <span>AI-Powered Script Generation</span>
+        </div>
+    </footer>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="panel-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                    API Settings
+                </h3>
+                <button id="close-modal" class="icon-btn" style="border:none;">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5;">To generate logical, high-quality scripts, VantageScript uses a specialized prompting engine that sends instructions to an AI provider. Your API key is saved locally in your browser and never shared.</p>
+                <p style="color: var(--warning); font-size: 0.85rem; margin-bottom: 1.5rem; background: rgba(251, 191, 36, 0.1); padding: 8px; border-radius: 6px;"><strong>Note:</strong> Without an API Key, the app falls back to a basic offline generator with random phrases.</p>
+                
+                <div class="input-group">
+                    <label class="input-label" for="api-provider">AI Provider</label>
+                    <div class="select-wrapper">
+                        <select id="api-provider" style="width: 100%;">
+                            <option value="gemini">Google Gemini (Requires Gemini API Key)</option>
+                            <option value="openai">OpenAI (Requires OpenAI API Key)</option>
+                        </select>
+                        <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="api-key">API Key</label>
+                    <input type="password" id="api-key" class="wordcount-input" placeholder="Paste your API key here..." style="width: 100%;">
+                    <p style="font-size: 0.75rem; color: var(--text-tertiary); margin-top: 8px;">Don't have a key? <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: var(--accent); text-decoration: underline;">Get a free Gemini API key here</a></p>
+                </div>
+
+                <button id="save-settings-btn" class="generate-btn" style="padding: 12px; margin-top: 1rem;">
+                    <span>Save API Key</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="bg.js"></script>
+    <script src="app.js?v=5"></script>
+</body>
+</html>
